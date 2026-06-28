@@ -2,16 +2,13 @@ import client from './client'
 
 export const authApi = {
   login: async (email, password) => {
-    // Backend expects form data for /auth/login
-    const formData = new URLSearchParams()
-    formData.append('username', email)
-    formData.append('password', password)
+  const res = await client.post('/auth/login', {
+    email,
+    password,
+  })
 
-    const res = await client.post('/auth/login', formData, {
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
-    })
-    return res.data
-  },
+  return res.data
+},
 
   getMe: async () => {
     const res = await client.get('/auth/me')
