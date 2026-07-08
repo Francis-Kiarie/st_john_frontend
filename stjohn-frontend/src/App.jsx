@@ -2,11 +2,9 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 import { useAuth } from './hooks/useAuth'
 import ProtectedRoute from './components/ProtectedRoute'
 import Layout from './components/Layout'
-
-// Pages — we'll create these progressively
 import Login from './pages/Login'
+import Dashboard from './pages/Dashboard'   // ← add this
 
-// Placeholder for pages not yet built
 const Soon = ({ name }) => (
   <div className="text-center py-20 text-gray-400">
     <p className="text-lg font-medium">{name}</p>
@@ -19,15 +17,13 @@ export default function App() {
 
   return (
     <Routes>
-      {/* Public */}
       <Route path="/login" element={
         user ? <Navigate to="/" replace /> : <Login />
       } />
 
-      {/* Protected — all authenticated users */}
       <Route path="/" element={
         <ProtectedRoute>
-          <Layout><Soon name="Dashboard" /></Layout>
+          <Layout><Dashboard /></Layout>   {/* ← swap Soon for Dashboard */}
         </ProtectedRoute>
       } />
 
@@ -61,7 +57,6 @@ export default function App() {
         </ProtectedRoute>
       } />
 
-      {/* Corp admin only */}
       <Route path="/reports/corp-return" element={
         <ProtectedRoute requireRole="corp_admin">
           <Layout><Soon name="Corp Return" /></Layout>
@@ -86,7 +81,6 @@ export default function App() {
         </ProtectedRoute>
       } />
 
-      {/* Fallback */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )

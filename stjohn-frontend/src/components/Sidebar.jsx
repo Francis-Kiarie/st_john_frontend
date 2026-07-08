@@ -39,7 +39,7 @@ export default function Sidebar() {
             <span className="text-green-900 font-bold text-xs">SJ</span>
           </div>
           <div>
-            <p className="font-semibold text-sm leading-tight">St. John Kenya</p>
+            <p className="font-semibold text-sm leading-tight">St. John Ambulance Kenya</p>
             <p className="text-green-300 text-xs">Member Registry</p>
           </div>
         </div>
