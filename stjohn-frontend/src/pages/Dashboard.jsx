@@ -1,12 +1,13 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query' 
 import { useAuth } from '../hooks/useAuth'
 import { membersApi } from '../api/members'
 import { reportsApi } from '../api/reports'
 import { divisionsApi } from '../api/divisions'
 import { Users, UserCheck, TrendingUp, Building2, AlertCircle } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 import StatusBadge from '../components/StatusBadge'
 import RankBadge from '../components/RankBadge'
+import MemberAvatar from '../components/MemberAvatar'
 
 // ── Stat card ─────────────────────────────────────────────────────────────────
 function StatCard({ label, value, sub, icon: Icon, colour }) {
@@ -28,8 +29,8 @@ function StatCard({ label, value, sub, icon: Icon, colour }) {
 function EfficiencyBar({ rate }) {
   const colour =
     rate >= 75 ? 'bg-green-500' :
-    rate >= 50 ? 'bg-yellow-400' :
-    'bg-red-400'
+      rate >= 50 ? 'bg-yellow-400' :
+        'bg-red-400'
 
   return (
     <div className="flex items-center gap-3">
@@ -49,6 +50,7 @@ function EfficiencyBar({ rate }) {
 // ── Main component ────────────────────────────────────────────────────────────
 export default function Dashboard() {
   const { user, isCorpAdmin } = useAuth()
+    const navigate = useNavigate() 
   const year = new Date().getFullYear()
 
   // Fetch members list for counts
@@ -157,27 +159,14 @@ export default function Dashboard() {
               </p>
             ) : (
               recentMembers.map((member) => (
-                <Link
+                <div
                   key={member.id}
-                  to={`/members/${member.id}`}
-                  className="flex items-center gap-3 px-5 py-3.5 hover:bg-gray-50 transition-colors"
+                  onClick={() => navigate(`/members/${member.id}`)}
+                  className="flex items-center gap-3 px-5 py-3.5 hover:bg-gray-50
+               transition-colors cursor-pointer"
                 >
-                  {/* Avatar */}
-                  <div className="w-9 h-9 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 overflow-hidden">
-                    {member.photo_url ? (
-                      <img
-                        src={`${import.meta.env.VITE_API_URL}${member.photo_url}`}
-                        alt={member.full_name}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <span className="text-green-800 font-semibold text-sm">
-                        {member.full_name?.charAt(0)}
-                      </span>
-                    )}
-                  </div>
+                  <MemberAvatar member={member} size="md" />
 
-                  {/* Info */}
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-gray-800 truncate">
                       {member.full_name}
@@ -191,7 +180,7 @@ export default function Dashboard() {
                     <StatusBadge status={member.status} />
                     <RankBadge rank={member.current_rank} />
                   </div>
-                </Link>
+                </div>
               ))
             )}
           </div>
