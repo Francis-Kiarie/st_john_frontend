@@ -3,9 +3,9 @@ import client from './client'
 export const membersApi = {
   list: async ({ page = 1, limit = 50, division_id, corp_id, status } = {}) => {
     const params = { page, limit }
-    if (division_id) params.division_id = division_id
-    if (corp_id) params.corp_id = corp_id
-    if (status) params.status = status
+    if (division_id && division_id !== 'undefined') params.division_id = division_id
+    if (corp_id && corp_id !== 'undefined') params.corp_id = corp_id
+    if (status && status !== '') params.status = status
     const res = await client.get('/members/', { params })
     return res.data
   },

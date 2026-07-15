@@ -4,7 +4,9 @@ import ProtectedRoute from './components/ProtectedRoute'
 import Layout from './components/Layout'
 import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
-import MemberList from './pages/members/MemberList' 
+import MemberList from './pages/members/MemberList'
+import MemberNew from './pages/members/MemberNew'
+import MemberDetail from './pages/members/MemberDetail' 
 
 const Soon = ({ name }) => (
   <div className="text-center py-20 text-gray-400">
@@ -42,11 +44,11 @@ export default function App() {
 
         <Route path="/members/new" element={
           <ProtectedRoute requireRole="division_secretary">
-            <Soon name="Register Member" />
+            <MemberNew />
           </ProtectedRoute>
         } />
 
-        <Route path="/members/:id" element={<Soon name="Member Detail" />} />
+        <Route path="/members/:id" element={<MemberDetail />} />
 
         <Route path="/reports/roll" element={<Soon name="Division Roll" />} />
 
