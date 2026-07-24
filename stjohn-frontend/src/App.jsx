@@ -7,6 +7,9 @@ import Dashboard from './pages/Dashboard'
 import MemberList from './pages/members/MemberList'
 import MemberNew from './pages/members/MemberNew'
 import MemberDetail from './pages/members/MemberDetail' 
+import Roll from './pages/reports/Roll'
+import Efficiency from './pages/reports/Efficiency'
+import CorpReturn from './pages/reports/CorpReturn'
 
 const Soon = ({ name }) => (
   <div className="text-center py-20 text-gray-400">
@@ -50,13 +53,13 @@ export default function App() {
 
         <Route path="/members/:id" element={<MemberDetail />} />
 
-        <Route path="/reports/roll" element={<Soon name="Division Roll" />} />
+        <Route path="/reports/roll" element={<Roll />} />
 
-        <Route path="/reports/efficiency" element={<Soon name="Efficiency Report" />} />
+        <Route path="/reports/efficiency" element={<Efficiency />} />
 
         <Route path="/reports/corp-return" element={
           <ProtectedRoute requireRole="corp_admin">
-            <Soon name="Corp Return" />
+            <CorpReturn />
           </ProtectedRoute>
         } />
 
