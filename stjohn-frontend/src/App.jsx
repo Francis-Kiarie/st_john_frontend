@@ -10,6 +10,9 @@ import MemberDetail from './pages/members/MemberDetail'
 import Roll from './pages/reports/Roll'
 import Efficiency from './pages/reports/Efficiency'
 import CorpReturn from './pages/reports/CorpReturn'
+import Divisions from './pages/Divisions'
+import Users from './pages/Users'
+import Account from './pages/Account'
 
 const Soon = ({ name }) => (
   <div className="text-center py-20 text-gray-400">
@@ -65,17 +68,17 @@ export default function App() {
 
         <Route path="/divisions" element={
           <ProtectedRoute requireRole="corp_admin">
-            <Soon name="Divisions" />
+            <Divisions />
           </ProtectedRoute>
         } />
 
         <Route path="/users" element={
           <ProtectedRoute requireRole="corp_admin">
-            <Soon name="User Management" />
+            <Users />
           </ProtectedRoute>
         } />
 
-        <Route path="/account" element={<Soon name="My Account" />} />
+        <Route path="/account" element={<Account />} />
       </Route>
 
       {/* Fallback */}
