@@ -1,7 +1,17 @@
 const API_URL = import.meta.env.VITE_API_URL
 
 export default function MemberAvatar({ member, size = 'md' }) {
-  const hasPhoto = member?.photo_url?.startsWith('/uploads')
+  const photo = member?.photo_url
+
+  // Handle both GCS URLs (production) and local paths (development)
+  const hasPhoto = photo &&
+    (photo.startsWith('https://storage.googleapis.com') ||
+     photo.startsWith('/uploads'))
+
+  // GCS URLs are absolute, local paths need the API base URL prepended
+  const photoSrc = photo?.startsWith('https://')
+    ? photo
+    : `${API_URL}${photo}`
 
   const sizeClasses = {
     sm: 'w-8 h-8 text-xs',
@@ -15,8 +25,8 @@ export default function MemberAvatar({ member, size = 'md' }) {
                      justify-center flex-shrink-0 overflow-hidden`}>
       {hasPhoto ? (
         <img
-          src={`${API_URL}${member.photo_url}`}
-          alt={member.full_name}
+          src={photoSrc}
+          alt={member?.full_name}
           className="w-full h-full object-cover"
           onError={(e) => {
             e.target.style.display = 'none'
